@@ -14,7 +14,8 @@ jobs:
   check:
     # main の保護設定でこの名前を必須チェックに指定する。変えるときは設定も直すこと
     name: チェック
-    runs-on: ubuntu-latest
+    # 班で固定した Python 3.14.4 は、Ubuntu 26.04（今の ubuntu-latest）用に配られていない
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
