@@ -1,0 +1,44 @@
+{# 部屋ページ。
+   機能: S4 3ページの骨組み
+   生成AI: 全部
+   人間の確認: 未 #}
+{% extends "base.html" %}
+
+{% block title %}{{ room.title }}{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/comments.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/reactions.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/stage.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/slots.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/door_menu.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/settings_panel.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/map_pins.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/slot_viewer.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/slot_editor.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/links.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/room/view_only.css') }}">
+{% endblock %}
+
+{% block header %}
+  <a href="{{ url_for('dashboard_page.dashboard_page') }}">← 一覧</a>
+  <h1 id="room-title">{{ room.title }}</h1>
+  <span id="room-progress"></span>
+{% endblock %}
+
+{% block content %}
+  <div id="room-page" data-room-id="{{ room.id }}">
+    <div id="stage" class="stage"><p>Hello World</p></div>
+    {% include "room/_door_menu.html" %}
+    {% include "room/_settings_panel.html" %}
+    {% include "room/_avatar_panel.html" %}
+    {% include "room/_slot_viewer.html" %}
+    {% include "room/_slot_editor.html" %}
+    {% include "room/_link_panel.html" %}
+    {% include "room/_export_menu.html" %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/room/main.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{# トップページ。
+   機能: S4 3ページの骨組み
+   生成AI: 全部
+   人間の確認: 未 #}
+{% extends "base.html" %}
+
+{% block title %}部屋の一覧{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard/room_list.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard/create_room.css') }}">
+{% endblock %}
+
+{% block header %}
+  <h1>MyMemoryRoom</h1>
+  <a href="{{ url_for('review_page.review_page') }}">振り返り</a>
+{% endblock %}
+
+{% block content %}
+  {# A1 の一覧ができるまでの仮の表示 #}
+  <div id="room-list">
+    <p>Hello World</p>
+    <a href="{{ url_for('room_page.room_page', room_id=initial_room.id) }}">{{ initial_room.title }}を開く</a>
+  </div>
+  {% include "dashboard/_create_room.html" %}
+  {% include "dashboard/_import_room.html" %}
+  {% include "dashboard/_import_reply.html" %}
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/dashboard/main.js') }}"></script>
+{% endblock %}

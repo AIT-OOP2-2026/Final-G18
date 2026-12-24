@@ -1,0 +1,7 @@
+// 枠の編集。
+// 機能: C2 枠の編集（担当C）
+// 設計: docs/DESIGN.md 13章、14.4
+// 生成AI: 枠組みのみ
+// 人間の確認: 未
+
+export function setupSlotEditor() {}
