@@ -1,0 +1,33 @@
+{
+  "genre": "study",
+  "name": "知の書斎",
+  "description": "学びと体験を並べる最初の部屋",
+  "default_wallpaper": "wood",
+  "walls": {
+    "front": {
+      "background": "/static/assets/rooms/study_front.svg",
+      "slots": [
+        {"slot_key": "wall_frame_1", "label": "壁の額縁", "left": 18, "top": 14, "width": 16, "height": 18},
+        {"slot_key": "pc_screen", "label": "デスクのPC画面", "left": 26, "top": 46, "width": 16, "height": 14},
+        {"slot_key": "favorite_book", "label": "本棚の推し本", "left": 72, "top": 28, "width": 11, "height": 18}
+      ]
+    },
+    "left": {
+      "background": "/static/assets/rooms/study_left.svg",
+      "clock": {"left": 6, "top": 10, "width": 12, "height": 19},
+      "map": {"left": 22, "top": 18, "width": 44, "height": 54},
+      "slots": [
+        {"slot_key": "left_frame_1", "label": "棚の上の写真", "left": 72, "top": 18, "width": 16, "height": 18},
+        {"slot_key": "left_frame_2", "label": "棚の下の写真", "left": 72, "top": 52, "width": 16, "height": 18}
+      ]
+    },
+    "right": {
+      "background": "/static/assets/rooms/study_right.svg",
+      "board": {"left": 8, "top": 14, "width": 34, "height": 62},
+      "door": {"left": 72, "top": 20, "width": 20, "height": 70},
+      "slots": [
+        {"slot_key": "memo_photo_1", "label": "メモボードの写真", "left": 48, "top": 28, "width": 16, "height": 18}
+      ]
+    }
+  }
+}

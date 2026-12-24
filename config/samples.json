@@ -1,0 +1,64 @@
+[
+  {
+    "slot_key": "wall_frame_1",
+    "title": "古い洋館を見に行った",
+    "memo": "壁のレンガが、段ごとに違う並び方をしていた",
+    "knowledge_note": "",
+    "tags": [
+      "建築",
+      "旅行"
+    ],
+    "image": "/static/assets/samples/mansion.svg"
+  },
+  {
+    "slot_key": "favorite_book",
+    "title": "レンガの積み方の本",
+    "memo": "",
+    "knowledge_note": "イギリス積みは、レンガの長い面だけの段と短い面だけの段を交互に積む",
+    "tags": [
+      "建築",
+      "本"
+    ],
+    "image": "/static/assets/samples/brick_book.svg"
+  },
+  {
+    "slot_key": "pc_screen",
+    "title": "授業で作ったWebアプリ",
+    "memo": "班で予約管理アプリを完成させた",
+    "knowledge_note": "",
+    "tags": [
+      "プログラミング"
+    ],
+    "image": "/static/assets/samples/web_app.svg"
+  },
+  {
+    "slot_key": "left_frame_1",
+    "title": "喫茶店のモーニング",
+    "memo": "深煎りのコーヒーが苦くておいしかった",
+    "knowledge_note": "",
+    "tags": [
+      "コーヒー"
+    ],
+    "image": "/static/assets/samples/coffee.svg"
+  },
+  {
+    "slot_key": "left_frame_2",
+    "title": "コーヒー豆の焙煎",
+    "memo": "",
+    "knowledge_note": "焙煎が深いほど苦味が、浅いほど酸味が目立ちやすい",
+    "tags": [
+      "コーヒー"
+    ],
+    "image": "/static/assets/samples/beans.svg"
+  },
+  {
+    "slot_key": "memo_photo_1",
+    "title": "海の見える駅",
+    "memo": "電車を待つ間に海を眺めた",
+    "knowledge_note": "",
+    "tags": [
+      "旅行"
+    ],
+    "image": "/static/assets/samples/sea_station.svg"
+  }
+]
