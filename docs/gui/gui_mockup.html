@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+GUIイメージ（場面別）の元データ。アプリ本体のコードではない。
+枠の位置は docs/DESIGN.md 7章に合わせている。?sheet=0〜8 で1枚ずつ表示できる。
+生成AI: 全部（Claude Code） / 人間の確認: 未
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyMemoryRoom GUIイメージ</title>
+<style>
+:root{--ink:#26242e;--sub:#5d5a68;--line:#d9d6de;--main:#8c3b2a;--know:#2467a8;--exp:#c9541f;--glow:#ffc21a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Hiragino Sans","Noto Sans JP",sans-serif}
+.sheet{width:1600px;padding:44px 48px 40px;background:#fff}
+.sheet+.sheet{border-top:2px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:24px;margin-bottom:6px}
+.head b{flex:none;background:var(--main);color:#fff;font-size:20px;padding:4px 16px;border-radius:6px}
+h1{font-size:38px;line-height:1.2;margin:0;font-weight:700}
+.lead{font-size:21px;color:var(--sub);margin:0 0 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cap{margin:14px 0 0;font-size:20px;line-height:1.55}
+.cap strong{color:var(--main)}
+.foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;color:var(--sub);display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
+.grid h2{font-size:21px;margin:10px 0 2px}.grid p{margin:0;font-size:16px;line-height:1.5;color:var(--sub)}
+
+/* 画面の部品。幅960で組み、縮小して並べる */
+.screen{width:960px;height:716px;border:2px solid #3a3742;border-radius:14px;overflow:hidden;background:#fff;position:relative;font-size:19px;line-height:1.45}
+.two .screen{zoom:.765}.grid .screen{zoom:.376}
+.bar{height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line)}
+.bar .t{font-weight:700;font-size:22px}.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #8d8996;border-radius:8px;padding:5px 14px;background:#fff;font-size:18px;white-space:nowrap}
+.btn.p{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}.btn.off{color:#928e9b;border-color:#c9c6ce}
+.count{font-weight:700;color:var(--main)}
+.stage{position:relative;width:956px;height:597px;overflow:hidden}
+.stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.abs{position:absolute}
+.slot{position:absolute;background:#fff;border:6px solid #6b4630;box-shadow:0 5px 10px #0004}
+.slot svg{display:block;width:100%;height:100%}
+.slot.sample{border:3px dashed #6d6a78;box-shadow:none}
+.slot.empty{border:3px dashed #6d6a78;background:#ffffffb0;box-shadow:none;display:grid;place-items:center;font-size:44px;color:#6d6a78}
+.slot.planned{border:3px dashed #2467a8;background:#fff8;box-shadow:none}.slot.planned svg{opacity:.5}
+.slot.paper{border:6px solid #6b4630;background:#fffdf4;display:grid;place-items:center;text-align:center;font-weight:700;font-size:17px;line-height:1.35;padding:4px}
+.tag0{position:absolute;left:-3px;top:-15px;font-size:15px;line-height:1;background:#6d6a78;color:#fff;padding:4px 8px;border-radius:4px}
+.planned .tag0{background:#2467a8}
+.marks{position:absolute;left:-14px;bottom:-14px;display:flex;gap:3px}
+.mk{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;font-size:18px;font-weight:700;border:2px solid #fff;flex:none}
+.mk.k{background:var(--know)}.mk.e{background:var(--exp)}
+.react{position:absolute;right:-10px;bottom:-14px;background:#fff;border:1.5px solid #8d8996;border-radius:20px;padding:1px 9px;font-size:16px;white-space:nowrap}
+.linked{outline:7px solid var(--glow);box-shadow:0 0 0 12px #ffc21a55,0 0 44px 20px #ffcf4acc;z-index:3}
+.shade{position:absolute;inset:0;background:#1d1a2a8c;z-index:2}
+.arrow{position:absolute;top:33%;height:14%;background:#26242ee0;color:#fff;display:grid;place-items:center;font-size:20px;z-index:4;padding:0 10px;line-height:1.3;text-align:center}
+.arrow.l{left:0;border-radius:0 10px 10px 0}.arrow.r{right:0;border-radius:10px 0 0 10px}
+.arrow span{white-space:nowrap}.arrow i{font-style:normal;background:var(--glow);color:#26242e;border-radius:20px;padding:0 9px;font-weight:700;font-size:17px}
+.down{position:absolute;left:38%;width:24%;bottom:0;height:5.6%;background:#26242ee0;color:#fff;display:grid;place-items:center;font-size:17px;border-radius:10px 10px 0 0;z-index:4}
+.bubble{position:absolute;background:#fff;border:2px solid #3a3742;border-radius:12px;padding:6px 8px;font-size:15.5px;line-height:1.35;display:grid;place-items:center;text-align:center}
+.panel{height:59px;display:flex;align-items:center;gap:12px;padding:0 18px;background:#fff;border-top:1px solid var(--line)}
+.panel .mk{width:28px;height:28px;font-size:16px}
+.tag{display:inline-block;border:1.5px solid #8d8996;border-radius:20px;padding:1px 13px;font-size:17px;background:#fff;white-space:nowrap}
+.tag.on{background:var(--glow);border-color:#b98500;font-weight:700}
+.dlg{position:absolute;z-index:6;background:#fff;border-radius:14px;box-shadow:0 16px 50px #0008;padding:20px 24px}
+.dlg h3{margin:0 0 12px;font-size:24px}
+.veil{position:absolute;inset:0;background:#1d1a2a94;z-index:5}
+.f{display:grid;grid-template-columns:104px 1fr;gap:9px 12px;align-items:center;font-size:18px}
+.in{border:1.5px solid #8d8996;border-radius:6px;padding:4px 10px;min-height:36px;background:#fff}
+.in.big{min-height:62px}.in.hl{border:3px solid var(--glow)}
+.right{display:flex;justify-content:flex-end;gap:12px;margin-top:14px}
+.toast{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:86px;background:#26242e;color:#fff;border-radius:12px;padding:13px 26px;font-size:23px;font-weight:700;white-space:nowrap;box-shadow:0 8px 30px #0008}
+.toast em{font-style:normal;color:var(--glow)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px}
+.card{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 6px #0002}
+.card .th{position:relative;height:178px;overflow:hidden}.card .th .stage{zoom:.307;pointer-events:none}
+.card .in2{padding:10px 14px 14px}.card b{font-size:20px;display:block}
+.card.new{border:3px dashed #8d8996;box-shadow:none;display:grid;place-items:center;text-align:center;color:var(--sub);min-height:280px;padding:12px}
+.card.new.ok{border-color:var(--main);color:var(--main)}
+.lab{display:inline-block;background:var(--know);color:#fff;border-radius:4px;font-size:15px;padding:1px 9px}
+.prog{height:9px;background:#e6e3ea;border-radius:5px;margin-top:7px}.prog i{display:block;height:100%;border-radius:5px;background:var(--main)}
+.tools{display:flex;gap:12px;padding:16px 20px 0;align-items:center;flex-wrap:wrap}
+.menu{position:absolute;z-index:6;right:16px;top:54px;background:#fff;border:1.5px solid #8d8996;border-radius:10px;box-shadow:0 10px 30px #0005;padding:8px;width:430px}
+.menu div{padding:9px 12px;border-radius:6px}.menu div small{display:block;color:var(--sub);font-size:16px}.menu .on{background:#f6e6e1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:14px 20px}
+.cols h4{margin:0 0 10px;font-size:21px;display:flex;gap:9px;align-items:center}
+.row{display:grid;grid-template-columns:124px 1fr;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:9px;margin-bottom:12px;font-size:17px;line-height:1.4}
+.row svg{width:124px;height:86px;border-radius:4px;display:block}.row b{font-size:18px}.row small{color:var(--sub);font-size:15.5px}
+.cm{border-top:1px solid var(--line);padding:7px 0;font-size:18px}
+.board{position:absolute;background:#c99a63;border:9px solid #6b4630;padding:10px 12px;color:#26242e}
+.board h5{margin:0 0 8px;font-size:21px;text-align:center;background:#fffdf4;padding:3px}
+.board p{margin:0 0 8px;background:#fffdf4;padding:6px 9px;font-size:17px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.board p span{flex:1;font-weight:700}.board .mk{width:25px;height:25px;font-size:14px;border:0}
+.board p.on{outline:5px solid var(--glow)}.star{color:#a87400}
+</style>
+</head>
+<body>
+<script>
+{
+// ---- 写真の代わりに使う絵 ----
+const svg=(body)=>`<svg viewBox="0 0 160 112" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+const bricks=(x,y,w,h,c)=>{let s='';for(let r=0;r*7<h;r++)for(let i=0;i*16<w+8;i++){const bx=Math.max(x,x+i*16-(r%2?8:0)),be=Math.min(x+w,x+i*16-(r%2?8:0)+15);if(be>bx)s+=`<rect x="${bx}" y="${y+r*7}" width="${be-bx}" height="${Math.min(6,h-r*7)}" fill="${c}"/>`;}return s;};
+const pic={
+ mansion:svg(`<rect width="160" height="112" fill="#a9d3ea"/><path d="M0 84q40-14 80-4t80-6v38H0z" fill="#6d9a55"/><path d="M26 44 80 16l54 28z" fill="#4c5667"/><rect x="32" y="44" width="96" height="48" fill="#8d3f2d"/>${bricks(32,44,96,48,'#b0563f')}<g fill="#f5ecd8"><rect x="42" y="52" width="13" height="19"/><rect x="64" y="52" width="13" height="19"/><rect x="86" y="52" width="13" height="19"/><rect x="107" y="52" width="13" height="19"/></g><path d="M72 92V80a8 8 0 0 1 16 0v12z" fill="#4a2f22"/>`),
+ warehouse:svg(`<rect width="160" height="112" fill="#f3c58e"/><circle cx="128" cy="26" r="11" fill="#fff0c9"/><rect y="86" width="160" height="26" fill="#6f7d8c"/><path d="M12 46 46 26l34 20v42H12z" fill="#93422f"/>${bricks(12,46,68,42,'#bb5e45')}<path d="M80 46l34-20 34 20v42H80z" fill="#7d3626"/>${bricks(80,46,68,42,'#a34e38')}<g fill="#3e2a22"><path d="M36 88V68a10 10 0 0 1 20 0v20z"/><path d="M104 88V68a10 10 0 0 1 20 0v20z"/></g>`),
+ brickbook:svg(`<rect width="160" height="112" fill="#d9c5a4"/><path d="M80 22Q50 10 14 18v76q36-8 66 4 30-12 66-4V18q-36-8-66 4z" fill="#fffdf6"/><path d="M80 22v76" stroke="#b9ab90" stroke-width="2"/>${bricks(24,32,46,42,'#c4694e')}<g stroke="#8a8496" stroke-width="2.6"><path d="M92 34h42M92 44h42M92 54h36M92 64h42M92 74h28"/></g>`),
+ note:svg(`<rect width="160" height="112" fill="#8d9db3"/><g transform="rotate(-5 80 56)"><rect x="28" y="10" width="104" height="94" fill="#fff"/><path d="M42 26h50" stroke="#2467a8" stroke-width="5"/><g stroke="#8a8496" stroke-width="2.4"><path d="M42 40h74M42 50h66M42 92h60"/></g>${bricks(42,58,72,26,'#c4694e')}</g>`),
+ app:svg(`<rect width="160" height="112" fill="#22314c"/><rect x="12" y="12" width="136" height="88" rx="4" fill="#fff"/><rect x="12" y="12" width="136" height="14" fill="#3f7fbf"/><g fill="#d6e4f2"><rect x="20" y="34" width="36" height="26"/><rect x="62" y="34" width="36" height="26"/><rect x="104" y="34" width="36" height="26"/></g><path d="M22 90l24-14 22 8 28-20 42 12" fill="none" stroke="#c9541f" stroke-width="3"/>`),
+ coffee:svg(`<rect width="160" height="112" fill="#7b4d33"/><path d="M0 70h160v42H0z" fill="#96613f"/><ellipse cx="62" cy="82" rx="42" ry="13" fill="#f1e9dc"/><path d="M34 46h56l-6 28q-22 14-44 0z" fill="#fff"/><path d="M89 52q17-2 14 10t-18 8" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="62" cy="47" rx="28" ry="7" fill="#3f2114"/><rect x="104" y="60" width="44" height="26" rx="8" fill="#e2a457"/><rect x="108" y="58" width="36" height="16" rx="6" fill="#f7dc9b"/><path d="M52 32q5-7 0-14M68 32q5-7 0-14" stroke="#fff9" stroke-width="3" fill="none"/>`),
+ beans:svg(`<rect width="160" height="112" fill="#d8b98c"/>${[[34,40,'#c08a4e'],[80,34,'#7d4a26'],[126,42,'#3c2013'],[54,78,'#a76d38'],[104,80,'#55301b']].map(([x,y,c])=>`<g transform="rotate(-25 ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="21" ry="15" fill="${c}"/><path d="M${x-19} ${y}q10-7 19 0t19 0" stroke="#0005" stroke-width="3" fill="none"/></g>`).join('')}`),
+ sea:svg(`<rect width="160" height="112" fill="#9bd3ec"/><rect y="50" width="160" height="34" fill="#2c7fae"/><path d="M0 60h50M70 66h60M20 74h40" stroke="#fff8" stroke-width="2"/><rect y="84" width="160" height="28" fill="#cfcac0"/><path d="M0 88h160" stroke="#f2c230" stroke-width="4"/><path d="M96 24h60v6H96z" fill="#5b6472"/><path d="M104 30v56M146 30v56" stroke="#5b6472" stroke-width="4"/><rect x="108" y="66" width="34" height="6" fill="#8a5a3a"/>`),
+ latte:svg(`<rect width="160" height="112" fill="#c9a47a"/><circle cx="80" cy="56" r="46" fill="#fff"/><circle cx="80" cy="56" r="36" fill="#a9683a"/><path d="M80 80Q48 58 60 42q12-10 20 4 8-14 20-4 12 16-20 38z" fill="#fff3df"/>`),
+ cake:svg(`<rect width="160" height="112" fill="#e8b9b0"/><ellipse cx="80" cy="88" rx="58" ry="13" fill="#fff"/><path d="M40 48h72l14 12v24H40z" fill="#fff6e4"/><path d="M40 60h86v8H40z" fill="#c9434a"/><path d="M40 48h72l14 12H40z" fill="#fff"/><circle cx="72" cy="42" r="9" fill="#d3323c"/>`),
+ shop:svg(`<rect width="160" height="112" fill="#bcdcc4"/><rect x="22" y="30" width="116" height="66" fill="#f7efe0"/><path d="M16 28h128l8 18H8z" fill="#c9541f"/><path d="M42 28l-4 18h24V28zM88 28v18h24l-4-18z" fill="#fff"/><rect x="34" y="56" width="50" height="28" fill="#6d95a8"/><rect x="98" y="54" width="26" height="42" fill="#5c3a28"/><rect y="96" width="160" height="16" fill="#9b958a"/>`),
+ town:svg(`<rect width="160" height="112" fill="#f6d9a8"/><g><path d="M6 60l22-14 22 14v40H6z" fill="#a9603a"/><path d="M54 52l24-16 24 16v48H54z" fill="#7c8ea0"/><path d="M106 60l24-14 24 14v40h-48z" fill="#b98a4a"/></g><rect y="98" width="160" height="14" fill="#8d877c"/><g fill="#fff3cf"><rect x="20" y="68" width="14" height="14"/><rect x="70" y="62" width="16" height="16"/><rect x="122" y="68" width="14" height="14"/></g>`)
+};
+// ---- 部屋の背景（1600×1000） ----
+const books=(x,y,w,h,seed)=>{const c=['#8c3b2a','#2f5d7c','#c08a3c','#5b7048','#6d5272','#b7583e','#d8c9a5'];let s='',p=x,i=seed;while(p<x+w-14){const bw=14+(i*7%13),bh=h-6-(i*11%22);if(p+bw>x+w)break;s+=`<rect x="${p}" y="${y+h-bh}" width="${bw}" height="${bh}" fill="${c[i%7]}"/><rect x="${p}" y="${y+h-bh+9}" width="${bw}" height="4" fill="#fff6"/>`;p+=bw+2;i++;}return s;};
+const paper={wood:['#ead3ae','#e0c499'],pastel:['#fbe3b0','#f6d692'],brick:['#cf8f74','#c27f63']};
+const wall=(kind,floor='#a8713f')=>{const [a,b]=paper[kind];let s=`<rect width="1600" height="1000" fill="${a}"/>`;if(kind==='wood')for(let x=0;x<1600;x+=80)s+=`<rect x="${x}" width="4" height="860" fill="${b}"/>`;if(kind==='pastel')for(let x=0;x<1600;x+=100)s+=`<rect x="${x}" width="50" height="860" fill="${b}"/>`;s+=`<rect width="1600" height="34" fill="#8a5b36"/><rect y="34" width="1600" height="8" fill="#0002"/><rect y="834" width="1600" height="30" fill="#8a5b36"/><rect y="864" width="1600" height="136" fill="${floor}"/>`;for(let y=894;y<1000;y+=34)s+=`<rect y="${y}" width="1600" height="3" fill="#0002"/>`;return s;};
+const plant=(x)=>`<g transform="translate(${x} 0)"><g fill="#4f7d4b"><path d="M50 780Q0 700 10 640q50 40 44 130z"/><path d="M52 780q-10-120 20-160 34 60-8 160z" fill="#639a5b"/><path d="M56 780q50-90 80-100 4 70-66 106z"/></g><path d="M18 776h80l-12 104H30z" fill="#b7583e"/><path d="M18 776h80l-3 16H21z" fill="#0002"/></g>`;
+const bgs={
+ study_front:(w)=>wall(w)+`
+  <g><rect x="700" y="110" width="290" height="310" fill="#7a4f31"/><rect x="716" y="126" width="258" height="278" fill="#bfe2f1"/><path d="M716 340q70-50 130-20t128-30v114H716z" fill="#86b06d"/><circle cx="920" cy="180" r="26" fill="#fff3c4"/><path d="M838 126h14v278h-14zM716 258h258v12H716z" fill="#7a4f31"/><rect x="684" y="418" width="322" height="20" fill="#8a5b36"/></g>
+  <g><rect x="1060" y="190" width="360" height="700" fill="#6f452a"/><rect x="1080" y="210" width="320" height="660" fill="#4b2d1b"/>
+  ${[0,1,2].map(i=>`<rect x="1080" y="${490+i*130}" width="320" height="14" fill="#8a5b36"/>`).join('')}
+  ${books(1090,500,300,120,2)}${books(1090,634,300,116,5)}${books(1090,764,300,106,9)}</g>
+  <g><rect x="280" y="640" width="430" height="26" fill="#8a5b36"/><rect x="300" y="666" width="26" height="220" fill="#6f452a"/><rect x="664" y="666" width="26" height="220" fill="#6f452a"/><rect x="326" y="666" width="120" height="120" fill="#7a4f31"/><rect x="374" y="718" width="24" height="8" fill="#d9b98a"/>
+  <rect x="404" y="448" width="280" height="164" rx="8" fill="#26242e"/><rect x="528" y="612" width="32" height="20" fill="#26242e"/><rect x="484" y="630" width="120" height="10" fill="#26242e"/>
+  <path d="M318 640v-90l44-46" stroke="#3a3742" stroke-width="9" fill="none"/><path d="M336 520l50-42 24 40-46 26z" fill="#c9541f"/></g>${plant(80)}`,
+ study_left:(w)=>wall(w)+`
+  <g><rect x="1130" y="366" width="310" height="18" fill="#6f452a"/><path d="M1160 384v30M1410 384v30" stroke="#6f452a" stroke-width="10"/><rect x="1130" y="706" width="310" height="18" fill="#6f452a"/><path d="M1160 724v30M1410 724v30" stroke="#6f452a" stroke-width="10"/></g>
+  <g><rect x="380" y="770" width="650" height="120" fill="#7a4f31"/><rect x="396" y="786" width="300" height="88" fill="#8a5b36"/><rect x="712" y="786" width="300" height="88" fill="#8a5b36"/><circle cx="676" cy="830" r="8" fill="#d9b98a"/><circle cx="732" cy="830" r="8" fill="#d9b98a"/></g>${plant(130)}`,
+ study_right:(w)=>wall(w)+`
+  <rect x="736" y="236" width="320" height="300" fill="#6b4630"/><rect x="748" y="248" width="296" height="276" fill="#c99a63"/><rect x="770" y="474" width="70" height="38" fill="#fff3a8"/><rect x="960" y="474" width="66" height="38" fill="#cfe7f5"/>${door}
+  <rect x="700" y="770" width="390" height="18" fill="#8a5b36"/><rect x="720" y="788" width="24" height="100" fill="#6f452a"/><rect x="1046" y="788" width="24" height="100" fill="#6f452a"/>${books(800,690,170,80,3)}`,
+ cafe_front:(w)=>wall(w,'#b98452')+`
+  <rect x="250" y="110" width="540" height="270" fill="#6b4630"/><rect x="264" y="124" width="512" height="242" fill="#2f4a3f"/><text x="520" y="356" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">きょうのおすすめ</text>
+  <g><path d="M900 34v90" stroke="#3a3742" stroke-width="7"/><path d="M838 196q6-72 62-72t62 72z" fill="#c9541f"/><ellipse cx="900" cy="198" rx="62" ry="12" fill="#ffe9a8"/></g>
+  <g><ellipse cx="420" cy="650" rx="220" ry="32" fill="#8a5b36"/><ellipse cx="420" cy="642" rx="220" ry="32" fill="#a8713f"/><rect x="408" y="670" width="24" height="200" fill="#6f452a"/><rect x="340" y="866" width="160" height="16" fill="#6f452a"/>
+  <path d="M130 560h22v320h-22zM152 700h100v18H152zM236 718h16v162h-16z" fill="#6f452a"/><path d="M692 560h-22v320h22zM670 700H570v18h100zM586 718h-16v162h16z" fill="#6f452a"/>
+  <ellipse cx="370" cy="636" rx="44" ry="9" fill="#fff"/><path d="M344 604h52l-6 28q-20 9-40 0z" fill="#fff"/><ellipse cx="370" cy="605" rx="26" ry="6" fill="#5a321d"/><ellipse cx="480" cy="640" rx="42" ry="8" fill="#fff"/><path d="M456 612h44v24h-44z" fill="#f7dc9b"/></g>
+  <path d="M1052 606h280l24 290h-34l-6-40h-248l-6 40h-34z" fill="#6b4630"/><rect x="1076" y="630" width="232" height="222" fill="#2f4a3f"/>${plant(1420)}`
+};
+var door=`<rect x="1136" y="184" width="352" height="720" fill="#5c3a26"/><rect x="1152" y="200" width="320" height="700" fill="#8f5c38"/><g fill="#7a4b2c"><rect x="1190" y="250" width="110" height="240"/><rect x="1326" y="250" width="110" height="240"/><rect x="1190" y="550" width="110" height="290"/><rect x="1326" y="550" width="110" height="290"/></g><circle cx="1440" cy="556" r="15" fill="#e2b94e"/>`;
+const person=(hair='#4a2c1c',shirt='#3f7fbf')=>`<svg class="abs" viewBox="0 0 120 190" style="left:POS%;top:63%;width:12.5%;height:32%"><ellipse cx="60" cy="184" rx="36" ry="6" fill="#0003"/><path d="M42 128h36l2 50H64l-4-36-4 36H40z" fill="#3d4760"/><path d="M34 84q26-14 52 0l6 48H28z" fill="${shirt}"/><path d="M34 86q-14 22-8 44M86 86q14 22 8 44" stroke="${shirt}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="26" cy="134" r="7" fill="#f4cba6"/><circle cx="94" cy="134" r="7" fill="#f4cba6"/><path d="M53 70h14v14q-7 6-14 0z" fill="#e9b88f"/><circle cx="60" cy="46" r="29" fill="#f4cba6"/><path d="M29 50Q24 12 60 12t31 38q-8-6-12-20-22 14-42 4-2 12-8 16z" fill="${hair}"/><circle cx="50" cy="50" r="3.2" fill="#26242e"/><circle cx="70" cy="50" r="3.2" fill="#26242e"/><path d="M52 60q8 7 16 0" stroke="#a5513a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+const mk=(m)=>(m.includes('k')?'<span class="mk k">知</span>':'')+(m.includes('e')?'<span class="mk e">体</span>':'');
+const pos=(r)=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
+// 枠の位置（docs/DESIGN.md 7.2、7.3 と同じ値）
+const R={wall_frame_1:[18,14,16,18],pc_screen:[26,46,16,14],favorite_book:[72,28,11,18],left_frame_1:[72,18,16,18],left_frame_2:[72,52,16,18],memo_photo_1:[48,28,16,18],menu_board_1:[18,16,13,16],menu_board_2:[34,16,13,16],cafe_frame:[70,14,15,18],stand_board:[68,64,13,20]};
+const slot=(key,s,lit)=>{const st=s.st||'done',on=lit&&s.tags.includes(lit);const inner=st==='empty'?'＋':(s.pic?pic[s.pic]:s.title);
+ const cls=['slot',st,!s.pic&&st!=='empty'?'paper':'',on?'linked':''].join(' ');
+ return `<div class="${cls}" style="${pos(R[key])}">${inner}${st==='sample'?'<span class="tag0">見本</span>':st==='planned'?'<span class="tag0">予定</span>':''}${on?`<span class="marks">${mk(s.m)}</span>`:''}${s.re?`<span class="react">${s.re}</span>`:''}</div>`;};
+const clock=`<svg class="abs" viewBox="0 0 100 100" style="left:6%;top:10%;width:12%;height:19%"><circle cx="50" cy="50" r="47" fill="#6b4630"/><circle cx="50" cy="50" r="39" fill="#fffdf4"/>${[...Array(12)].map((_,i)=>`<rect x="48.5" y="14" width="3" height="7" fill="#3a3742" transform="rotate(${i*30} 50 50)"/>`).join('')}<path d="M50 50V24M50 50l0 22" stroke="#26242e" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#c9541f"/></svg><div class="abs" style="left:5%;top:30%;width:14%;text-align:center;font-size:18px;font-weight:700">夕方</div>`;
+const pin=(x,y,t)=>`<g transform="translate(${x} ${y})"><path d="M0 0q-13-17-13-26a13 13 0 0 1 26 0q0 9-13 26z" fill="#c9323a"/><circle cy="-26" r="5" fill="#fff"/><rect x="16" y="-42" width="${t.length*21+14}" height="30" rx="5" fill="#fff"/><text x="23" y="-20" font-size="20" fill="#26242e">${t}</text></g>`;
+const map=`<svg class="abs" viewBox="0 0 440 338" preserveAspectRatio="none" style="left:22%;top:18%;width:44%;height:54%"><rect width="440" height="338" fill="#6b4630"/><rect x="10" y="10" width="420" height="318" fill="#bfe0ee"/><g fill="#f0e6c8" stroke="#b59d6a" stroke-width="2"><path d="M318 34q34-14 60 8 20 6 8 26-22 4-32 24-16 10-26-6-20-8-24-24z"/><path d="M322 104q16 18 6 44-2 30-14 50-6 22-30 26-20-2-34 8-24 0-44 6-26-4-48 8-14 0-12-12 22-18 50-20 28-2 46-14 24-22 38-34 12-34 26-52z"/><path d="M166 254q26-8 40 4-14 20-36 14z"/><path d="M106 256q20-2 24 14-4 26-18 38-16-4-14-24-8-16 8-28z"/></g>${pin(236,206,'喫茶店')}${pin(302,170,'倉庫街')}</svg>`;
+const board=(rows,on)=>`<div class="board" style="left:8%;top:14%;width:34%;height:62%"><h5>知識ボード</h5>${rows.map(([t,k,e])=>`<p class="${t===on?'on':''}">${k&&e?'<b class="star">★</b>':''}<span>${t}</span>${k?`<i class="mk k">知</i>${k}`:''}${k&&e?' ⇄ ':''}${e?`<i class="mk e">体</i>${e}`:''}</p>`).join('')}</div>`;
+const nav=(w,n)=>({front:`<div class="arrow l">◀<br>左の壁</div><div class="arrow r">▶ ${n?`<i>${n}</i>`:''}<br>右の壁</div><div class="down">▼ ドア（部屋移動）</div>`,left:`<div class="arrow r">▶<br>正面</div>`,right:`<div class="arrow l"><span>◀${n?` <i>${n}</i>`:''}<br>正面</span></div>`})[w];
+const stage=({bg,paperKind='wood',slots,wall:w='front',lit,say,me,extra='',n})=>`<div class="stage"><svg class="bg" viewBox="0 0 1600 1000" preserveAspectRatio="none">${bgs[bg](paperKind).replace('undefined',door)}</svg>${extra}${w==='front'?(me||person()).replace('POS','45.7'):''}${say&&w==='front'?`<div class="bubble" style="left:44%;top:47%;width:17%;height:15%">${say}</div>`:''}${lit?'<div class="shade"></div>':''}${Object.entries(slots).map(([k,s])=>slot(k,s,lit)).join('')}${nav(w,n)}</div>`;
+const roomBar=(t,c,o={})=>`<div class="bar"><span>← 一覧</span><span class="t">${t}</span>${o.view?'<span class="lab">見学専用</span>':`<span class="count">${c}</span>`}<span class="sp"></span>${o.view?'':'<span class="btn">見た目</span>'}<span class="btn ${o.out?'p':''}">${o.view?'感想を書き出す':'書き出す ▼'}</span></div>`;
+const link=(t,k,e,more='')=>`<div class="panel"><b>つながり</b><span class="tag on">${t}</span><span class="mk k">知</span>${k}<b>⇄</b><span class="mk e">体</span>${e}<span class="bar" style="border:0;flex:1;padding:0"></span>${more}<span class="btn">光を消す</span></div>`;
+const hint=(t)=>`<div class="panel" style="color:var(--sub)">${t}</div>`;
+const screen=(h)=>`<div class="screen">${h}</div>`;
+
+// ---- 部屋の中身 ----
+const sampleFront={wall_frame_1:{st:'sample',pic:'mansion',tags:['建築'],m:'e'},pc_screen:{st:'sample',pic:'app',tags:[],m:'e'},favorite_book:{st:'sample',pic:'brickbook',tags:['建築'],m:'k'}};
+const step1={...sampleFront,wall_frame_1:{pic:'warehouse',tags:['建築'],m:'e'}};
+const step2={...step1,favorite_book:{pic:'note',tags:['建築'],m:'k'}};
+const mineFront={...step2,pc_screen:{pic:'app',tags:[],m:'e'}};
+const sampleRight={memo_photo_1:{st:'sample',pic:'sea',tags:[],m:'e'}};
+const mineLeft={left_frame_1:{pic:'coffee',tags:['コーヒー'],m:'e'},left_frame_2:{pic:'beans',tags:['コーヒー'],m:'k'}};
+const cafe={menu_board_1:{pic:'latte',tags:[],m:'e'},menu_board_2:{pic:'cake',tags:[],m:'e'},cafe_frame:{st:'empty',tags:[],m:''},stand_board:{st:'planned',pic:'shop',tags:[],m:''}};
+const friend={wall_frame_1:{pic:'town',tags:['旅行'],m:'e'},pc_screen:{pic:'sea',tags:['旅行'],m:'e'},favorite_book:{title:'城下町の<br>つくり',tags:['旅行'],m:'k'}};
+const girl=person('#2b2433','#c9717f');
+const sFront=stage({bg:'study_front',slots:sampleFront,say:'枠を押して<br>みてね'});
+const card=(st,t,c,d,view)=>`<div class="card"><div class="th">${st}</div><div class="in2"><b>${t}</b>${view?'<span class="lab">見学専用</span>':`<span class="count">${c}/6</span><div class="prog"><i style="width:${c/6*100}%"></i></div>`}<small style="color:var(--sub);font-size:16px">${d} 更新</small></div></div>`;
+const dash=(cards,extra='')=>screen(`<div class="bar"><span class="t">MyMemoryRoom</span><span class="sp"></span><span class="btn">振り返り</span></div><div class="tools"><span class="btn">部屋を読み込む</span><span class="btn">感想を読み込む</span><span class="sp" style="flex:1"></span><span>並び替え</span><span class="btn">更新が新しい順 ▼</span></div><div class="cards">${cards}</div>${extra}`);
+const editor=(t,p,f)=>`<div class="veil"></div><div class="dlg" style="left:60px;top:66px;width:836px"><h3>${t}</h3><div style="display:grid;grid-template-columns:260px 1fr;gap:24px"><div><div style="height:182px;border-radius:8px;overflow:hidden">${pic[p].replace('<svg','<svg style="width:100%;height:100%;display:block"')}</div><div class="btn" style="width:100%;margin-top:12px">写真を選ぶ</div><p style="font-size:16px;color:var(--sub);margin:10px 0 0">撮影場所の情報は自動で消します</p></div><div class="f">${f}</div></div><div class="right"><span class="btn">キャンセル</span><span class="btn p">保存して飾る</span></div></div>`;
+const viewer=(t,p,ti,meta,memo,know,re,cms,btn)=>`<div class="veil"></div><div class="dlg" style="left:70px;top:34px;width:816px"><h3 style="font-size:19px;color:var(--sub);margin-bottom:8px">${t}</h3><div style="display:grid;grid-template-columns:270px 1fr;gap:22px"><div style="height:190px;border-radius:8px;overflow:hidden">${pic[p].replace('<svg','<svg style="width:100%;height:100%;display:block"')}</div><div><b style="font-size:25px">${ti}</b><div style="margin:6px 0;display:flex;gap:8px;align-items:center">${meta}</div><div style="display:flex;gap:8px;margin-top:8px"><span class="mk e">体</span><span>${memo}</span></div><div style="display:flex;gap:8px;margin-top:8px"><span class="mk k">知</span><span>${know}</span></div></div></div><div style="display:flex;gap:10px;margin:16px 0 10px">${re}</div>${cms}${btn}</div>`;
+const reacts=(a)=>[['👍','いいね'],['🚶','行ってみたい'],['💡','勉強になった'],['🙌','私も行った']].map(([e,l],i)=>`<span class="tag ${a[i]?'on':''}">${e} ${l} ${a[i]}</span>`).join('');
+
+const S={
+ dash1:dash(card(sFront,'知の書斎',0,'12/24 15:30')+`<div class="card new"><div><div style="font-size:46px;line-height:1">＋</div>新しい部屋<br>書斎をあと6枠<br>埋めると作れます</div></div>`),
+ first:screen(roomBar('知の書斎','0/6')+sFront+hint('見本の部屋です。枠を押すと中身が見られます。')),
+ board:screen(roomBar('知の書斎','0/6')+stage({bg:'study_right',wall:'right',slots:sampleRight,extra:board([['建築',1,1],['コーヒー',1,1],['旅行',0,2],['本',1,0],['プログラミング',0,1]],'建築')+'<div class="abs" style="left:72%;top:11%;width:20%;text-align:center;font-weight:700;font-size:18px">次の部屋へ</div>',n:2})+link('建築',1,1)),
+ litSample:screen(roomBar('知の書斎','0/6')+stage({bg:'study_front',slots:sampleFront,lit:'建築',say:'枠を押して<br>みてね'})+link('建築',1,1)),
+ edit1:screen(roomBar('知の書斎','0/6')+stage({bg:'study_front',slots:sampleFront,say:''})+hint('')+editor('壁の額縁に飾る','warehouse',`<span>状態</span><span>● 体験済み　○ 予定</span><span>タイトル</span><span class="in">赤レンガの倉庫</span><span>日付</span><span class="in">2026-12-20</span><span>体験メモ</span><span class="in big">段ごとにレンガの向きが違って、しま模様に見えた</span><span>知識メモ</span><span class="in" style="color:#928e9b">授業・本・動画で知ったこと</span><span>タグ</span><span class="in">建築、旅行</span>`)),
+ after1:screen(roomBar('知の書斎','1/6')+stage({bg:'study_front',slots:step1,say:'あと5枠で<br>次の部屋！'})+hint('「赤レンガの倉庫」を飾りました。')),
+ edit2:screen(roomBar('知の書斎','1/6')+stage({bg:'study_front',slots:step1,say:''})+hint('')+editor('本棚の推し本に飾る','note',`<span>状態</span><span>● 体験済み　○ 予定</span><span>タイトル</span><span class="in">建築史の講義ノート</span><span>日付</span><span class="in">2026-12-22</span><span>体験メモ</span><span class="in" style="color:#928e9b">行った・食べた・作ったこと</span><span>知識メモ</span><span class="in big">レンガは長い面の段と短い面の段を交互に積む方法がある</span><span>タグ</span><span class="in hl">建築</span>`)),
+ joined:screen(roomBar('知の書斎','2/6')+stage({bg:'study_front',slots:step2,lit:'建築',say:'あと4枠で<br>次の部屋！'})+link('建築',1,1)+'<div class="toast"><em>「建築」</em>で知識と体験がつながりました</div>'),
+ review:screen(`<div class="bar"><span>← 一覧</span><span class="t">振り返り</span><span class="sp"></span><span class="in" style="width:250px;color:#928e9b">言葉で探す</span></div><div class="tools"><b>タグ</b><span class="tag on">★ コーヒー 4</span><span class="tag">★ 建築 2</span><span class="tag">旅行 2</span><span class="tag">プログラミング 1</span></div><div class="cols"><div><h4><span class="mk k">知</span>知識</h4><div class="row">${pic.beans}<div><b>コーヒー豆の焙煎</b><br>深いほど苦味が、浅いほど酸味が目立ちやすい<br><small>知の書斎・左の壁</small></div></div><div class="row">${pic.latte}<div><b>ラテアートの動画</b><br>ミルクの泡が細かいほど絵がくずれにくい<br><small>カフェの部屋・正面</small></div></div></div><div><h4><span class="mk e">体</span>体験</h4><div class="row">${pic.coffee}<div><b>喫茶店のモーニング</b><br>深煎りのコーヒーが苦くておいしかった<br><small>知の書斎・左の壁</small></div></div><div class="row">${pic.cake}<div><b>駅前のカフェ</b><br>浅煎りはケーキに合う。酸味がさわやか<br><small>カフェの部屋・正面</small></div></div></div></div>`),
+ left:screen(roomBar('知の書斎','6/6')+stage({bg:'study_left',wall:'left',slots:mineLeft,lit:'コーヒー',extra:clock+map})+link('コーヒー',2,2,'<span class="btn">カフェの部屋に2件 →</span>')),
+ visit:screen(roomBar('さくらの書斎','',{view:1})+stage({bg:'study_front',slots:friend,say:'ようこそ！',me:girl})+hint('友達の部屋を見学しています。中身は変えられません。')),
+ comment:screen(roomBar('さくらの書斎','',{view:1})+stage({bg:'study_front',slots:friend,say:'',me:girl})+hint('')+viewer('壁の額縁','town','城下町を歩いた','<span class="tag">旅行</span><span>2026-12-13</span>','道が何度も曲がっていて、すぐ迷った','（なし）',reacts([0,1,0,0]),'<div class="cm"><b>ゆうた</b>　わざと曲げて、敵が攻めにくくしたらしいよ</div>','<div style="display:grid;grid-template-columns:150px 1fr auto;gap:10px;margin-top:8px"><span class="in">ゆうた</span><span class="in" style="color:#928e9b">コメントを書く</span><span class="btn p">送る</span></div>')),
+ reply:dash(card(stage({bg:'study_front',slots:{...friend,wall_frame_1:{...friend.wall_frame_1,re:'🚶1'}},me:girl}),'さくらの書斎',6,'12/24 15:30')+card(stage({bg:'cafe_front',paperKind:'pastel',slots:cafe}),'行きつけのカフェ',3,'12/23 20:10')+`<div class="card new ok"><div><div style="font-size:46px;line-height:1">＋</div><b>新しい部屋</b></div></div>`,'<div class="toast" style="bottom:120px">コメント1件、リアクション1件を追加しました</div>'),
+ got:screen(roomBar('さくらの書斎','6/6')+stage({bg:'study_front',slots:{...friend,wall_frame_1:{...friend.wall_frame_1,re:'🚶1　💬1'}},say:'感想が<br>届いたよ！',me:girl})+hint('写真の右下に、リアクションとコメントの数が出ます。')),
+ create:dash(card(stage({bg:'study_front',slots:mineFront}),'知の書斎',6,'12/30 18:05')+`<div class="card new ok"><div><div style="font-size:46px;line-height:1">＋</div><b>新しい部屋</b></div></div>`,`<div class="veil"></div><div class="dlg" style="left:180px;top:120px;width:600px"><h3>新しい部屋を作る</h3><div class="f"><span>名前</span><span class="in">行きつけのカフェ</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px"><div class="card" style="border:4px solid var(--main)"><div class="th" style="height:168px"><div style="zoom:.93">${stage({bg:'cafe_front',paperKind:'pastel',slots:{}})}</div></div><div class="in2"><b>グルメ・カフェ</b></div></div><div class="card"><div class="th" style="height:168px"><div style="zoom:.93">${stage({bg:'study_front',slots:{}})}</div></div><div class="in2"><b>知の書斎</b></div></div></div><div class="right"><span class="btn">キャンセル</span><span class="btn p">作る</span></div></div>`),
+ cafe:screen(roomBar('行きつけのカフェ','3/6',{out:1})+stage({bg:'cafe_front',paperKind:'pastel',slots:cafe,say:'次はどこに<br>行こう？'})+hint('半透明の枠は「予定」です。行ったら「体験済み」に変えます。')+`<div class="menu"><div class="on"><b>画像で保存（PNG）</b><small>今見ている壁を1枚の絵にします</small></div><div><b>部屋ファイルで保存（.myroom）</b><small>友達に渡すと、部屋を見学してもらえます</small></div></div>`)
+};
+const U=[
+ ['初めて開く','起動すると、見本が飾られた書斎が最初から用意されている。',['dash1','トップページ。<strong>「知の書斎」</strong>を押して部屋に入る。'],['first','正面の壁。点線の枠が見本で、矢印で左右の壁を見回せる。'],'A1 一覧、B1〜B3 壁・移動・枠、B6 アバター'],
+ ['つながりを見つける','知識ボードでタグを選ぶと、知識と体験の枠だけが光る。',['board','右の壁の知識ボードで<strong>「建築」</strong>を押す。★は知識と体験がそろったタグ。'],['litSample','正面に戻ると、本（知）と額縁（体）が光っている。'],'C4 つながりの計算、C5 知識ボード、C6 光らせる'],
+ ['自分の思い出に入れ替える','見本を押して、自分の写真とメモに変えていく。',['edit1','写真を選び、<strong>体験メモ</strong>とタグを書いて保存する。'],['after1','額縁が自分の写真に変わり、進み具合が 1/6 になる。'],'C1 見る、C2 編集、C3 タグ、D1 写真の縮小と送信'],
+ ['知識と体験がつながる（主役）','授業で知ったことに同じタグを付けると、前に行った場所とつながる。',['edit2','講義ノートを飾り、<strong>知識メモ</strong>に書く。タグは倉庫の写真と同じ「建築」。'],['joined','保存した瞬間に知らせが出て、2つの枠が光る。'],'C2 編集、C4 つながりの計算、C6 光らせる、C7 つながった知らせ'],
+ ['振り返る','全部の部屋から、知識と体験を並べて見返す。',['review','<strong>「コーヒー」</strong>を選ぶと、左に知識、右に体験が並ぶ。'],['left','結果を押すと、その枠がある壁へ移動する。左の壁には時計と地図もある。'],'A5 振り返り、B5 時計、B7 地図のピン'],
+ ['友達の部屋を見学する','もらった部屋ファイルを読み込み、写真ごとに感想を付ける。',['visit','見学専用の部屋。見て回れるが、中身は変えられない。'],['comment','写真を押して、<strong>リアクションとコメント</strong>を付ける。'],'D3 読み込み、D4 見学専用、A6 コメント、A7 リアクション'],
+ ['届いた感想を読む','部屋を見てもらった側（さくら）の画面。返ってきた感想ファイルを読み込むと、元の写真に付く。',['reply','<strong>「感想を読み込む」</strong>でファイルを選ぶと、追加された数が出る。'],['got','写真の右下に、リアクションとコメントの数が出る。押すと読める。'],'D7・D8 感想ファイル、A6 コメント、A7 リアクション'],
+ ['部屋を増やして、外に出す','書斎の6枠が埋まると新しい部屋を作れる。画像やファイルで外に出せる。',['create','部屋の種類を選び、名前を付けて作る。'],['cafe','<strong>「書き出す」</strong>から、画像か部屋ファイルを選ぶ。'],'A3 増築、B5 壁紙、D2 部屋ファイル、D5 画像の書き出し']
+];
+const foot=(f)=>`<div class="foot"><span>使う機能： ${f}</span><span>イメージ図（写真の代わりに絵を使用）</span></div>`;
+const sheets=[`<section class="sheet"><div class="head"><h1>MyMemoryRoom　使う場面と画面</h1></div><p class="lead">授業や本で知ったこと（知識）と、行った・食べた・作ったこと（体験）を部屋に飾ると、つながりが光って見えるアプリ</p><div class="grid">${U.map((u,i)=>`<div>${S[(i===0||i===1||i===2||i===3||i===5||i===6||i===7?u[3]:u[2])[0]]}<h2>${i+1}. ${u[0]}</h2><p>${u[1]}</p></div>`).join('')}</div></section>`,
+ ...U.map((u,i)=>`<section class="sheet"><div class="head"><b>場面${i+1}</b><h1>${u[0]}</h1></div><p class="lead">${u[1]}</p><div class="two">${[u[2],u[3]].map((x,j)=>`<div>${S[x[0]]}<p class="cap">${j+1}. ${x[1]}</p></div>`).join('')}</div>${foot(u[4])}</section>`)];
+const q=new URLSearchParams(location.search).get('sheet');
+document.body.innerHTML=q===null?sheets.join(''):sheets[Number(q)];
+}
+</script>
+</body>
+</html>
