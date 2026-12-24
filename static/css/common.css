@@ -1,0 +1,81 @@
+/* 全部のページで使う見た目。
+   機能: S4 3ページの骨組み
+   生成AI: 全部
+   人間の確認: 未 */
+
+:root {
+  --color-text: #26242e;
+  --color-sub: #5d5a68;
+  --color-line: #d9d6de;
+  --color-main: #8c3b2a;
+  --color-knowledge: #2467a8;
+  --color-experience: #c9541f;
+  --color-glow: #ffc21a;
+  --color-error: #a3201d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: #fff;
+  font: 16px/1.6 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.page-main {
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-sub);
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: var(--color-sub);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-knowledge);
+  outline-offset: 2px;
+}
+
+.message {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 12px 24px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--color-text);
+}
+
+.message.is-error {
+  background: var(--color-error);
+}

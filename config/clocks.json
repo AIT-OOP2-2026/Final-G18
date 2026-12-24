@@ -1,0 +1,4 @@
+[
+  {"id": "classic", "name": "丸時計", "image": "/static/assets/clocks/classic.svg"},
+  {"id": "modern", "name": "シンプル", "image": "/static/assets/clocks/modern.svg"}
+]

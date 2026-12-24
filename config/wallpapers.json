@@ -1,0 +1,5 @@
+[
+  {"id": "wood", "name": "木目", "image": "/static/assets/wallpapers/wood.svg"},
+  {"id": "brick", "name": "レンガ", "image": "/static/assets/wallpapers/brick.svg"},
+  {"id": "pastel", "name": "パステル", "image": "/static/assets/wallpapers/pastel.svg"}
+]

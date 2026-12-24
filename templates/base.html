@@ -1,0 +1,21 @@
+{# 3ページ共通の外枠。
+   機能: S4 3ページの骨組み
+   生成AI: 全部
+   人間の確認: 未 #}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | MyMemoryRoom</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <header class="page-header">{% block header %}{% endblock %}</header>
+  <main class="page-main">{% block content %}{% endblock %}</main>
+  <div id="message" class="message" role="status" hidden></div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
