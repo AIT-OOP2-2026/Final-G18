@@ -175,3 +175,8 @@ static/uploads/*
 *.myroom
 *.myreply
 *.db-journal
+
+# ---- AIエージェントの作業用 ----
+# 今の作業の状態と一時ファイルは、各自のPCだけに置く
+.agents/HANDOFF.md
+.agents/scratch/
