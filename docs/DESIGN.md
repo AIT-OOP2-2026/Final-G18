@@ -140,6 +140,7 @@
 | 決9 | ゴールは作らない | 思い出の追加と共有が中心 |
 | 決10 | 必須の機能は主に1人が作り、ほかの3人は小さい機能を1つずつとレビューを受け持つ | 作成者の選択。割り当ては [PLAN.md](PLAN.md) 3章 |
 | 決11 | 1変更1プルリクエスト。全部を班員1人が承認する | 変更を追いやすくし、全員がコードを説明できるようにする |
+| 決12 | 実装は Antigravity（Gemini）、最後のレビューは Claude Code。機能ごとの指示書は [tasks/](tasks/README.md) | 作成者の選択。作ったAIとは別のAIが確かめる |
 
 決3の補足：「予定」の枠も、入れ替えた枠として数える。元の設計書と同じ扱い。
 
@@ -339,7 +340,7 @@ flowchart LR
 - 左の壁では ◀ を、右の壁では ▶ を出さない。1周はしない。
 - キーボードの ← → でも視点を動かせる。文字の入力中は動かさない。
 - 正面下の「▼ ドア」と右の壁のドアは、同じ部屋移動メニューを開く。
-- URL で最初の状態を指定できる。例：`/rooms/3?wall=left&tag=建築&slot=14`
+- URL で最初の状態を指定できる。例：`/rooms/3?wall=left&tag=建築&slot=14`。最初の `room:loaded` のときに1回だけ、`wall` は `wall_navigation.js`、`tag` は `highlight.js`、`slot` は `slot_viewer.js` が読む。知らない値は無視する。
 
 ### 6.3 枠を見る画面
 
@@ -363,7 +364,7 @@ flowchart LR
 - タグを押すと画面を閉じ、同じタグの枠を光らせる。
 - 見学専用の部屋では「入れ替える」を出さない。コメントとリアクションは使える。
 - 見本と空きの枠では、コメントとリアクションの欄を出さない。
-- 空きの枠を押したときは、この画面を出さずに編集画面を開く。
+- 空きの枠を押したときは、この画面を出さずに編集画面を開く。見学専用の部屋では編集画面も開かず、「空きの枠です。」と知らせる。
 
 ### 6.4 枠を編集する画面
 
@@ -1172,7 +1173,8 @@ Final-G18/
 ├── docs/
 │   ├── DESIGN.md
 │   ├── PLAN.md
-│   └── gui/                            場面別の画面イメージ
+│   ├── gui/                            場面別の画面イメージ
+│   └── tasks/                          機能ごとの実装の指示書
 ├── config/
 │   ├── rooms/study.json                [S2]
 │   ├── rooms/cafe.json                 [S2]
@@ -1388,7 +1390,7 @@ def update_settings(room_id):
 | `state.links` | `GET /api/rooms/<id>/links` の結果 |
 | `state.wall` | 今見ている壁 |
 | `state.activeTag` | 光らせているタグ。なければ `null` |
-| `reloadRoom()` | データを取り直し、`room:loaded` を出す |
+| `reloadRoom()` | 部屋のデータとつながり（C4 ができてから）を取り直し、両方がそろってから `room:loaded` を出す |
 | `setWall(wall)` | 壁を変え、`wall:changed` を出す |
 | `setActiveTag(tag)` | 光らせるタグを変え、`tag:changed` を出す |
 
@@ -1400,7 +1402,7 @@ def update_settings(room_id):
 |---|---|---|---|
 | `room:loaded` | `room_state.js` | 描画する部品の全部 | なし |
 | `wall:changed` | `room_state.js` | 描画する部品の全部 | `{wall}` |
-| `tag:changed` | `room_state.js` | `highlight.js`、`link_panel.js`、`knowledge_board.js` | `{tag}` |
+| `tag:changed` | `room_state.js` | `highlight.js`、`link_panel.js`、`knowledge_board.js`、`wall_navigation.js` | `{tag}` |
 | `slot:open` | `draw_slots.js` | `slot_viewer.js` | `{slotId}` |
 | `slot:edit` | `slot_viewer.js` | `slot_editor.js` | `{slotId}` |
 | `slot:saved` | `slot_editor.js` | `connection_notice.js`、`save_thumbnail.js` | `{slotId, newConnections}` |
@@ -1432,6 +1434,32 @@ export function setupConnectionNotice() {
 ```
 
 ベースの時点で、`main.js` には全部の `setup` の呼び出しを書き、各ファイルには空の関数を置く。
+
+### 13.5 部屋ページの部品が守る約束
+
+別々に作った部品が、互いの表示を消したり隠したりしないための約束。
+
+- **ステージに描く部品は、自分の層だけを描き直す。** `setup` の中で `createStageLayer(name)` を1回呼び、返ってきた要素の中だけを `replaceChildren()` で入れ替える。`#stage` 全体を入れ替えてはいけない。
+- `main.js` が 7.6 の順に `setup` を呼ぶので、後から作った層ほど上に重なる。
+- 位置は `placeOnStage(element, box)` で付ける。`box` は 7.1 の `left`、`top`、`width`、`height`（%）。どちらの関数も `stage_layout.js` にある。
+- 層は押せない状態にし、その中のボタンだけを押せるようにする。上の層が下のボタンをふさがないようにするため。
+- 枠のボタンには、クラス `slot` と `data-slot-id` を付ける。光らせる部品と数を出す部品は、これで枠を探す。
+- ヘッダーのボタンは、`setup` の中で `#room-actions` に入れる。
+- 編集に使うボタンには、クラス `needs-edit` を付ける。D4 が、見学専用の部屋でまとめて隠す。
+- 同じタグをもう一度押して消すのは、押された部品が `setActiveTag(null)` を呼んで行う。
+
+### 13.6 トップページと振り返りページのイベント
+
+並び替えや絞り込みの値は URL に持たせる。イベントは「URL が変わったので読み直して」という合図に使う。
+
+| イベント | 出す所 | 受け取る所 | `detail` |
+|---|---|---|---|
+| `rooms:reload` | `sort_filter.js`、`delete_room.js` | `room_list.js` | なし |
+| `rooms:loaded` | `room_list.js` | `create_room.js`、`delete_room.js` | `{rooms, canCreateRoom, remainingSlots}` |
+| `review:search` | `search_form.js` | `result_list.js` | なし |
+| `review:loaded` | `result_list.js` | `search_form.js` | `{tags}` |
+
+部屋のカードには `data-room-id` を付ける。`rooms:loaded` は、カードを並べ終わってから出す。
 
 ---
 
@@ -1733,6 +1761,7 @@ python -m unittest discover -s tests -v
 | `tests/test_new_connections.py` | C7 | 初めてつながったときだけ返る。見本とのつながりは数えない |
 | `tests/test_upload_image.py` | D1 | 3つの形式。偽の画像、SVG は 400。5MB超は 413 |
 | `tests/test_myroom.py` | D2、D3 | 書き出して読み込むと同じ内容。壊れたファイルで部屋が増えない |
+| `tests/test_view_only.py` | D4 | 見学専用の部屋では、編集の API が全部 403 |
 | `tests/test_thumbnail.py` | D6 | 保存できる。更新日時は変わらない |
 | `tests/test_reply.py` | D7、D8 | 1台のPCで往復できる。2回目は0件。宛先がなければ 404 |
 
